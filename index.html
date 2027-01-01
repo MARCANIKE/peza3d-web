@@ -9,8 +9,22 @@
 <style>
 body{margin:0}
 a{color:#17211F}a:hover{color:#4A5A56}
-.mat{border-collapse:separate;border-spacing:0;overflow:clip}
-.mat tbody tr:last-child td,.mat tbody tr:last-child th{border-bottom:0}
+.mat{width:100%;text-align:left;border-collapse:separate;border-spacing:0}
+.mat thead th{padding:12px 16px 12px 0;border-bottom:2px solid #17211F}
+.mat tbody th,.mat tbody td{padding:13px 16px 13px 0;border-bottom:1px solid #CBD4D1}
+.mat tbody th{font-size:20px}
+.mat b{font-weight:600}.mat .si{color:#0B6B4B}.mat .cu{color:#7A5200}.mat .no{color:#A33B12}
+.mat tr[hidden]{display:none}
+.grupos{display:flex;flex-wrap:wrap;gap:20px 40px}
+.grupos h3{margin:0 0 10px;font-size:18px;font-weight:600}
+.bot{display:flex;flex-wrap:wrap;gap:8px}
+.bot button{min-height:44px;padding:0 16px;font:600 17px Barlow,sans-serif;color:#17211F;background:#EDF0EF;border:2px solid #7C8D88;border-radius:6px;cursor:pointer}
+.bot button:hover{background:#DDE4E1}
+.bot button[aria-pressed=true]{background:#17211F;border-color:#17211F;color:#FFF}
+button:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+@media(max-width:720px){.mat,.mat tbody,.mat tr,.mat tbody th,.mat td{display:block}.mat thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mat tr{padding:16px 0;border-bottom:1px solid #CBD4D1}.mat tbody th,.mat tbody td{padding:2px 0;border:0}
+.mat td:not(:nth-child(2)){display:flex;justify-content:space-between;gap:16px}.mat td:not(:nth-child(2))::before{content:attr(data-l);color:#4A5A56}}
 input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
 </style>
 </head>
@@ -88,25 +102,36 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 </section>
 
 <section id="materiales" style="background: #FFFFFF">
-<div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1">Qué material le va a tu pieza</h2>
-<div style="overflow-x: auto">
-<table class="mat" style="width: 100%; min-width: 680px; text-align: left">
-<thead><tr>
-<th scope="col" style="width: 16%; padding: 12px 16px 12px 0; border-bottom: 2px solid #17211F">Material</th>
-<th scope="col" style="width: 42%; padding: 12px 16px; border-bottom: 2px solid #17211F">Para qué</th>
-<th scope="col" style="width: 18%; padding: 12px 16px; border-bottom: 2px solid #17211F">Aguanta hasta*</th>
-<th scope="col" style="width: 24%; padding: 12px 16px; border-bottom: 2px solid #17211F">Exterior y sol</th>
-</tr></thead>
+<div class="grupos">
+<div role="group" aria-labelledby="g-fig"><h3 id="g-fig">Figuras y decoración</h3><div class="bot"><button type="button" data-f="fig">Figuras y regalos</button></div></div>
+<div role="group" aria-labelledby="g-fun"><h3 id="g-fun">Piezas funcionales</h3><div class="bot"><button type="button" data-f="mec">Mecanismos y taller</button><button type="button" data-f="coche">Coche</button><button type="button" data-f="arq">Arquitectura</button><button type="button" data-f="ext">Exterior y agua</button></div></div>
+<div role="group" aria-labelledby="g-all"><h3 id="g-all">Todo</h3><div class="bot"><button type="button" data-f="todo">Ver los 16</button></div></div>
+</div>
+<p id="consejo" aria-live="polite" style="margin: 0; max-width: 44em; min-height: 54px"></p>
+<table class="mat">
+<thead><tr><th scope="col" style="width: 17%">Material</th><th scope="col" style="width: 41%">Para qué</th><th scope="col" style="width: 16%">Aguanta hasta*</th><th scope="col" style="width: 14%">Sol y exterior</th><th scope="col" style="width: 12%">Agua</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="padding: 18px 16px 18px 0; border-bottom: 1px solid #CBD4D1; font-size: 22px">PLA</th><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Maquetas y pruebas de medidas</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">55 °C</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">No recomendado</td></tr>
-<tr><th scope="row" style="padding: 18px 16px 18px 0; border-bottom: 1px solid #CBD4D1; font-size: 22px">PETG</th><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Soportes, guías y carcasas de uso diario</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">70 °C</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Aceptable</td></tr>
-<tr><th scope="row" style="padding: 18px 16px 18px 0; border-bottom: 1px solid #CBD4D1; font-size: 22px">ASA</th><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Piezas con calor o a la intemperie</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">95 °C</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Muy bueno</td></tr>
-<tr><th scope="row" style="padding: 18px 16px 18px 0; border-bottom: 1px solid #CBD4D1; font-size: 22px">TPU</th><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Topes y protecciones flexibles</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Según dureza</td><td style="padding: 18px 16px; border-bottom: 1px solid #CBD4D1">Aceptable</td></tr>
+<tr data-c="fig arq"><th scope="row">PLA</th><td data-l="Para qué">Figuras, maquetas y pruebas de medidas</td><td data-l="Aguanta hasta*">57 °C</td><td data-l="Sol y exterior"><b class="no">No</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="fig arq"><th scope="row">PLA decorativo</th><td data-l="Para qué">Acabado mate, seda o madera para regalos y decoración</td><td data-l="Aguanta hasta*">Similar al PLA</td><td data-l="Sol y exterior"><b class="no">No</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="arq mec"><th scope="row">PLA-CF</th><td data-l="Para qué">Soportes rígidos de interior, con acabado mate</td><td data-l="Aguanta hasta*">55 °C</td><td data-l="Sol y exterior"><b class="no">No</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="fig arq mec ext"><th scope="row">PETG</th><td data-l="Para qué">Soportes, guías, carcasas y piezas de uso diario</td><td data-l="Aguanta hasta*">69 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="mec ext"><th scope="row">PETG-CF</th><td data-l="Para qué">Piezas más rígidas y de mejor acabado que en PETG</td><td data-l="Aguanta hasta*">74 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="mec coche"><th scope="row">TPU</th><td data-l="Para qué">Topes, fundas y protecciones flexibles</td><td data-l="Aguanta hasta*">Según dureza</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="mec coche"><th scope="row">ABS</th><td data-l="Para qué">Carcasas y piezas de interior con golpes o calor</td><td data-l="Aguanta hasta*">87 °C</td><td data-l="Sol y exterior"><b class="no">No</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="mec coche"><th scope="row">ABS-GF</th><td data-l="Para qué">Como el ABS, más rígido y con menos deformación</td><td data-l="Aguanta hasta*">99 °C</td><td data-l="Sol y exterior"><b class="no">No</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="fig arq coche ext"><th scope="row">ASA</th><td data-l="Para qué">Piezas al sol: rótulos, soportes y exterior de coche</td><td data-l="Aguanta hasta*">100 °C</td><td data-l="Sol y exterior"><b class="si">Sí</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="coche ext"><th scope="row">ASA-CF</th><td data-l="Para qué">Exterior con más rigidez</td><td data-l="Aguanta hasta*">110 °C</td><td data-l="Sol y exterior"><b class="si">Sí</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="mec coche"><th scope="row">PC</th><td data-l="Para qué">Piezas resistentes a golpes y calor</td><td data-l="Aguanta hasta*">112 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="mec coche"><th scope="row">PA6-GF</th><td data-l="Para qué">Nailon con fibra de vidrio para piezas de carga</td><td data-l="Aguanta hasta*">182 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="no">No</b></td></tr>
+<tr data-c="mec coche"><th scope="row">PA6-CF</th><td data-l="Para qué">Nailon con carbono: engranajes, palancas y utillaje</td><td data-l="Aguanta hasta*">186 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="no">No</b></td></tr>
+<tr data-c="mec coche"><th scope="row">PAHT-CF</th><td data-l="Para qué">Nailon técnico, absorbe menos humedad que el PA6</td><td data-l="Aguanta hasta*">194 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
+<tr data-c="mec coche ext"><th scope="row">PET-CF</th><td data-l="Para qué">Utillaje rígido que mantiene la medida con calor</td><td data-l="Aguanta hasta*">205 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="si">Sí</b></td></tr>
+<tr data-c="mec coche"><th scope="row">PPA-CF</th><td data-l="Para qué">Lo más exigente en carga y temperatura</td><td data-l="Aguanta hasta*">227 °C</td><td data-l="Sol y exterior"><b class="cu">Con cuidado</b></td><td data-l="Agua"><b class="cu">Con cuidado</b></td></tr>
 </tbody>
 </table>
-</div>
-<p style="margin: 0; font-size: 16px; color: #4A5A56">*Valores orientativos. Cambian según la marca del filamento y la carga que soporte la pieza.</p>
+<p style="margin: 0; font-size: 16px; color: #4A5A56; max-width: 52em">*Temperatura a la que la pieza empieza a deformarse con poca carga, según fichas de fabricante. Para uso continuo hay que dejar margen. «Agua» indica si el material la tolera, no que la pieza sea estanca. Trabajo sobre todo con PLA y PETG; el resto se pide por encargo.</p>
 </div>
 </section>
 
@@ -133,6 +158,19 @@ function calc(){var m=ids.map(function(i){return Number($(i).value)});
 var ok=m.every(function(n){return n>0}),c=ok&&m.every(function(n){return n<=256});
 $('r-cabe').hidden=!c;$('r-noCabe').hidden=!(ok&&!c);$('r-falta').hidden=ok}
 ids.forEach(function(i){$(i).addEventListener('input',calc)});calc()})();
+</script>
+<script>
+(function(){var T={fig:'Para interior, PLA: muchos colores y buen detalle. Si la figura va a estar al sol, mejor ASA.',
+mec:'Para empezar, PETG. Con carga, calor o desgaste, nailon o PET con fibra de carbono.',
+coche:'Un coche al sol se calienta mucho: descarta el PLA. ABS para el interior y ASA para lo que da el sol. No hago piezas de seguridad.',
+arq:'PLA para maquetas y volúmenes, PETG para piezas que se tocan y ASA para lo que va en fachada.',
+ext:'ASA es el que mejor aguanta el sol. PETG va bien con agua y es más económico.',
+todo:'Los 16 materiales, del más sencillo al más técnico. Si dudas, dime dónde va la pieza y te digo cuál.'};
+var B=document.querySelectorAll('[data-f]'),R=document.querySelectorAll('.mat tbody tr');
+function ver(f){B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+R.forEach(function(r){r.hidden=f!=='todo'&&r.dataset.c.split(' ').indexOf(f)<0});
+document.getElementById('consejo').textContent=T[f]}
+B.forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.f)})});ver('mec')})();
 </script>
 </body>
 </html>
