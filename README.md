@@ -1,1 +1,3 @@
-# peza3d-web
+# Peza 3D
+
+Web de peza3d.com. Cada cambio en la rama main se publica en Netlify.
