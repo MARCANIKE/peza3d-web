@@ -26,6 +26,28 @@ button:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
 .mat tr{padding:16px 0;border-bottom:1px solid #CBD4D1}.mat tbody th,.mat tbody td{padding:2px 0;border:0}
 .mat td:not(:nth-child(2)){display:flex;justify-content:space-between;gap:16px}.mat td:not(:nth-child(2))::before{content:attr(data-l);color:#4A5A56}}
 input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+#visor{position:relative;width:100%;aspect-ratio:7/6;border-radius:8px}
+#visor:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+#mandos{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:0 auto}#mandos[hidden]{display:none}
+#mandos p{margin:0;font-size:16px;color:#C3CECB}
+.fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.fila output{color:#C3CECB;font-variant-numeric:tabular-nums}
+#capas{width:100%;height:28px;margin:0;accent-color:#FFC53D}
+#imprimir{min-height:44px;padding:0 16px;font:600 17px Barlow,sans-serif;color:#EDF0EF;background:none;border:2px solid #8FA39E;border-radius:6px;cursor:pointer}#imprimir:hover{background:#2B3937}
+.col{display:flex;gap:4px}.col button{width:44px;height:44px;padding:0;border:7px solid #17211F;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px #17211F}
+.col button[aria-pressed=true]{box-shadow:0 0 0 2px #EDF0EF}
+.bt{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:6px;background:#17211F;color:#FFF;font-weight:600;text-decoration:none}.bt[hidden]{display:none}.bt:hover{background:#2B3937;color:#FFF}
+#pedido{flex:1 1 520px;min-width:0;box-sizing:border-box;background:#FFF;border-radius:10px;padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+#pedido>label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:600}#pedido i{font-style:normal;font-weight:400;color:#4A5A56}
+#pedido input:not([type=checkbox]),#pedido select,#pedido textarea{width:100%;box-sizing:border-box;min-height:50px;padding:10px 12px;font:500 18px Barlow,sans-serif;color:#17211F;background:#FFF;border:2px solid #7C8D88;border-radius:6px}
+#pedido ::placeholder{color:#66756F}
+#pedido .an{grid-column:1/-1}#pedido .ck{flex-direction:row;justify-content:flex-start;align-items:center;font-weight:400;min-height:44px}.ck input{width:22px;height:22px;margin:0;accent-color:#17211F}
+#pedido details p{margin:8px 0 0;font-size:16px;color:#4A5A56}#pedido summary{cursor:pointer;min-height:28px;text-decoration:underline}
+#pedido button{min-height:54px;font:600 20px Barlow,sans-serif;color:#FFF;background:#17211F;border:0;border-radius:6px;cursor:pointer}#pedido button:hover{background:#2B3937}#pedido button:disabled{opacity:.6}
+#estado{margin:0;font-weight:600}#estado:empty{display:none}
+html{scroll-behavior:smooth}
+@media(max-width:560px){#pedido{grid-template-columns:minmax(0,1fr);padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -47,7 +69,8 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 <a href="#contacto" style="background: #FFC53D; color: #17211F; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 6px">Pide una pieza de muestra</a>
 </div>
 <div style="flex: 1 1 440px; min-width: 0">
-<svg viewBox="0 0 560 480" role="img" aria-label="Volumen de impresión de 256 por 256 por 256 milímetros con una escuadra amarilla sobre la cama" style="width: 100%; height: auto; display: block">
+<div id="visor" role="group" aria-label="Soporte de eje reforzado en 3D sobre una cama de 256 por 256 milímetros. Gíralo arrastrando o con las flechas del teclado.">
+<svg viewBox="0 0 560 480" role="img" aria-label="Volumen de impresión de 256 por 256 por 256 milímetros" style="width: 100%; height: auto; display: block">
 <polygon points="280,440 490,350 280,260 70,350" fill="#2B3937"></polygon>
 <g stroke="#4F625E" stroke-width="1.5">
 <path d="M122.5 372.5L332.5 282.5M175 395L385 305M227.5 417.5L437.5 327.5M332.5 417.5L122.5 327.5M385 395L175 305M437.5 372.5L227.5 282.5"></path>
@@ -56,20 +79,19 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 <path d="M280 260V20M70 350V110M490 350V110M280 20L70 110M280 20L490 110"></path>
 </g>
 <polygon points="280,440 490,350 280,260 70,350" fill="none" stroke="#EDF0EF" stroke-width="2"></polygon>
-<polygon points="175,350 280,395 280,377 175,332" fill="#D99A14"></polygon>
-<polygon points="280,395 385,350 385,332 280,377" fill="#B57D08"></polygon>
-<polygon points="175,332 280,377 369.25,338.75 264.25,293.75" fill="#FFD873"></polygon>
-<polygon points="264.25,293.75 369.25,338.75 369.25,260.75 264.25,215.75" fill="#FFC53D"></polygon>
-<polygon points="369.25,338.75 385,332 385,254 369.25,260.75" fill="#B57D08"></polygon>
-<polygon points="264.25,215.75 369.25,260.75 385,254 280,209" fill="#FFD873"></polygon>
-<ellipse cx="270" cy="336" rx="15" ry="6.5" fill="#2B3937"></ellipse>
-<ellipse cx="316.75" cy="275" rx="11" ry="14" fill="#2B3937"></ellipse>
 <g fill="#EDF0EF" font-family="Barlow, sans-serif" font-size="20" font-weight="600" text-anchor="middle">
 <text x="150" y="428">256 mm</text>
 <text x="410" y="428">256 mm</text>
 <text x="518" y="236" transform="rotate(-90 518 236)">256 mm</text>
 </g>
-</svg>
+</svg></div>
+<div id="mandos" hidden>
+<div class="fila"><label for="capas">Impresión capa a capa</label><output id="capas-v" for="capas"></output></div>
+<input id="capas" type="range" min="0" max="100" value="100">
+<div class="fila"><button type="button" id="imprimir">Volver a imprimir</button>
+<div class="col" role="group" aria-label="Color de la pieza"><button type="button" data-color="#ffb81f" aria-pressed="true" aria-label="Amarillo" style="background:#FFC53D"></button><button type="button" data-color="#e9eeec" aria-pressed="false" aria-label="Blanco" style="background:#EDF0EF"></button><button type="button" data-color="#e2572b" aria-pressed="false" aria-label="Naranja" style="background:#E2572B"></button><button type="button" data-color="#3f86d8" aria-pressed="false" aria-label="Azul" style="background:#3F86D8"></button></div></div>
+<p>Soporte de eje reforzado. Arrastra para girarlo.</p>
+</div>
 </div>
 </div>
 </header>
@@ -87,7 +109,8 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Ancho (mm)<input type="number" min="1" value="120" id="ancho" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 12px; font: 600 22px Barlow, sans-serif; color: #17211F; background: #FFFFFF; border: 2px solid #7C8D88; border-radius: 6px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Alto (mm)<input type="number" min="1" value="60" id="alto" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 12px; font: 600 22px Barlow, sans-serif; color: #17211F; background: #FFFFFF; border: 2px solid #7C8D88; border-radius: 6px"></label>
 </div>
-<div aria-live="polite" style="min-height: 84px">
+<svg id="caja" viewBox="0 0 440 250" aria-hidden="true" style="width: 100%; height: auto; display: block; background: #EDF0EF; border-radius: 6px"></svg>
+<div aria-live="polite" style="min-height: 64px">
 <div id="r-cabe">
 <div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Barlow Semi Condensed', sans-serif; font-size: 28px; line-height: 1.2; color: #0B6B4B">Cabe de una pieza</strong><span>Entra entera en la impresora.</span></div>
 </div>
@@ -97,6 +120,7 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 <div id="r-falta" hidden>
 <div>Escribe las tres medidas para comprobarlo.</div>
 </div>
+<a href="#contacto" id="usar" class="bt">Pedir presupuesto con estas medidas</a>
 </div>
 </div>
 </section>
@@ -137,19 +161,38 @@ input:focus-visible,a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px
 
 </main>
 
-<footer id="contacto" style="background: #FFC53D; color: #17211F">
-<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; text-wrap: balance">Mándame el plano y te hago una muestra sin coste</h2>
-<p style="margin: 0; max-width: 32em">Vale un archivo STEP o STL, un plano con medidas o una foto de la pieza rota. La muestra es para empresas y piezas que no sean críticas.</p>
-</div>
-<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 12px; font-size: 22px; font-weight: 600">
+<section id="contacto" style="background: #FFC53D; color: #17211F">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; text-wrap: balance">Cuéntame qué pieza necesitas</h2>
+<p style="margin: 0; max-width: 32em">Rellena lo que sepas y te contesto por correo. Si eres empresa y la pieza no es crítica, te hago una muestra sin coste.</p>
+<p style="margin: 0; max-width: 32em">¿Tienes un plano, un STEP, un STL o una foto? Mándalo directamente a mi correo.</p>
+<div style="display: flex; flex-direction: column; font-size: 22px; font-weight: 600">
 <a href="mailto:pezas3d@gmail.com?subject=Presupuesto%20de%20pieza&amp;body=Hola%3A%0D%0A%0D%0AQuiero%20pedir%20presupuesto%20para%20una%20pieza.%0D%0A%0D%0APara%20qu%C3%A9%20es%3A%0D%0AMedidas%20%28largo%20x%20ancho%20x%20alto%2C%20en%20mm%29%3A%0D%0AMaterial%2C%20si%20lo%20s%C3%A9%3A%0D%0ACantidad%3A%0D%0APara%20cu%C3%A1ndo%3A%0D%0A%0D%0AAdjunto%20el%20plano%2C%20el%20archivo%20STEP%20o%20STL%2C%20o%20una%20foto.%0D%0A%0D%0ANombre%20y%20empresa%3A%0D%0ATel%C3%A9fono%3A%0D%0A" style="color: #17211F; text-decoration: none; padding: 8px 0">pezas3d@gmail.com</a>
 <a href="tel:+34684159646" style="color: #17211F; text-decoration: none; padding: 8px 0">684 159 646</a>
-<span>Vigo, Pontevedra</span>
+<span style="padding: 8px 0">Vigo, Pontevedra</span>
 </div>
 </div>
-</footer>
+<form id="pedido" name="presupuesto" method="POST" action="/#contacto" data-netlify="true" netlify-honeypot="web-empresa">
+<input type="hidden" name="subject" data-remove-prefix value="Presupuesto desde peza3d.com">
+<p hidden><label>No rellenar <input name="web-empresa" tabindex="-1" autocomplete="off"></label></p>
+<label>Nombre<input name="nombre" required autocomplete="given-name"></label>
+<label>Apellidos<input name="apellidos" required autocomplete="family-name"></label>
+<label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label>
+<label><span>Teléfono <i>(opcional)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
+<label class="an">¿Qué te interesa?<select name="interes" required><option value="">Elige una opción</option><option>Pieza funcional o mecanismo</option><option>Repuesto de una pieza rota</option><option>Utillaje, guía o plantilla</option><option>Prototipo</option><option>Pieza para coche</option><option>Maqueta o arquitectura</option><option>Figura, regalo o decoración</option><option>Otra cosa</option></select></label>
+<label><span>Medidas <i>(largo × ancho × alto, mm)</i></span><input name="medidas" placeholder="180 × 120 × 60"></label>
+<label>Material<select name="material"><option>No lo sé, recomiéndame</option><option>PLA</option><option>PLA decorativo</option><option>PLA-CF</option><option>PETG</option><option>PETG-CF</option><option>TPU</option><option>ABS</option><option>ABS-GF</option><option>ASA</option><option>ASA-CF</option><option>PC</option><option>PA6-GF</option><option>PA6-CF</option><option>PAHT-CF</option><option>PET-CF</option><option>PPA-CF</option></select></label>
+<label>Cantidad<input name="cantidad" type="number" min="1" value="1"></label>
+<label>¿Para cuándo?<input name="para-cuando" placeholder="En dos semanas"></label>
+<label class="an">Cuéntame para qué es<textarea name="mensaje" rows="4" required></textarea></label>
+<label class="an ck"><input type="checkbox" name="privacidad" value="Aceptada" required><span>He leído cómo se usan mis datos.</span></label>
+<details class="an"><summary>Cómo uso tus datos</summary><p>Peza 3D (pezas3d@gmail.com) usa estos datos solo para responderte y preparar el presupuesto. El formulario lo gestiona Netlify, que aloja la web. No se venden ni se usan para publicidad. Puedes pedir que los corrija o los borre escribiendo a ese correo, y reclamar ante la Agencia Española de Protección de Datos.</p></details>
+<button type="submit" class="an">Enviar solicitud</button>
+<p id="estado" class="an" role="status"></p>
+</form>
+</div>
+</section>
 
 </div>
 <script>
@@ -172,5 +215,24 @@ R.forEach(function(r){r.hidden=f!=='todo'&&r.dataset.c.split(' ').indexOf(f)<0})
 document.getElementById('consejo').textContent=T[f]}
 B.forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.f)})});ver('mec')})();
 </script>
+<script>
+(function(){function $(i){return document.getElementById(i)}var C=$('caja'),I=['largo','ancho','alto'].map($),E=.62;
+function P(x,y,z){return (220+(x-y)*.72*E).toFixed(1)+','+(190+(x+y-256)*.3*E-z*.86*E+4).toFixed(1)}
+function cara(a,f,o){return '<polygon points="'+a.map(function(q){return P(q[0],q[1],q[2])}).join(' ')+'" fill="'+f+'" '+(o||'')+'/>'}
+function dib(){var v=I.map(function(i){return Number(i.value)}),L=256,ok=v.every(function(n){return n>0}),cabe=ok&&v.every(function(n){return n<=L});
+var t='stroke="#8FA39E" stroke-width="1.5" stroke-dasharray="5 5"',h=cara([[0,0,0],[L,0,0],[L,L,0],[0,L,0]],'#CBD4D1','stroke="#4A5A56" stroke-width="1.5"');
+h+=cara([[0,0,0],[L,0,0],[L,0,L],[0,0,L]],'none',t)+cara([[0,0,0],[0,L,0],[0,L,L],[0,0,L]],'none',t);
+if(ok){var m=Math.max(v[0],v[1],v[2],L)>430?430/Math.max(v[0],v[1],v[2]):1,a=v[0]*m,b=v[1]*m,c=v[2]*m,x=(L-a)/2,y=(L-b)/2,X=x+a,Y=y+b,k=cabe?['#FFD873','#E9A81B','#C07F08']:['#EFA58B','#CC5B33','#A33B12'];
+h+=cara([[x,y,c],[X,y,c],[X,Y,c],[x,Y,c]],k[0])+cara([[x,Y,0],[X,Y,0],[X,Y,c],[x,Y,c]],k[1])+cara([[X,y,0],[X,Y,0],[X,Y,c],[X,y,c]],k[2])}
+C.innerHTML=h;$('usar').hidden=!ok}
+I.forEach(function(i){i.addEventListener('input',dib)});dib();
+var F=$('pedido'),S=$('estado');
+$('usar').addEventListener('click',function(){F.medidas.value=I.map(function(i){return i.value}).join(' × ')});
+F.addEventListener('submit',function(e){e.preventDefault();var b=F.querySelector('[type=submit]');
+F.subject.value='Presupuesto: '+F.interes.value+' ('+F.nombre.value+' '+F.apellidos.value+')';b.disabled=true;S.style.color='#17211F';S.textContent='Enviando…';
+var d=new URLSearchParams(new FormData(F));d.set('form-name','presupuesto');
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(r){if(!r.ok)throw 0;F.reset();S.style.color='#0B6B4B';S.textContent='Recibido. Te contesto por correo.'}).catch(function(){S.style.color='#A33B12';S.textContent='No se ha podido enviar. Escríbeme a pezas3d@gmail.com o llámame al 684 159 646.'}).then(function(){b.disabled=false})})})();
+</script>
+<script src="pieza.js" defer></script>
 </body>
 </html>
